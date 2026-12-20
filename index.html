@@ -51,6 +51,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .btn--danger{background:transparent;color:var(--orange);border:1.5px solid var(--orange)}
 .btn--danger:hover{background:var(--orange);color:var(--black)}
 .btn--sm{min-height:34px;padding:6px 14px;font-size:12px}
+#recoverBtn.is-alert{background:var(--orange)!important;color:var(--black)!important;border-color:var(--orange)!important}
+#recoverBtn.is-busy .icon{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.recover-steps{margin:0 0 18px;padding-left:1.3em;font-size:14px;line-height:1.8}
+.recover-steps li{margin-bottom:4px}
 .icon-btn{display:grid;place-items:center;width:42px;height:42px;border:1.5px solid var(--dark);border-radius:999px;background:transparent;color:var(--white);transition:background var(--speed),color var(--speed),transform var(--speed)}
 .icon-btn:hover{background:var(--white);color:var(--black);border-color:var(--white)}
 .icon-btn:active{transform:scale(.94)}
@@ -312,6 +317,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M5 4h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol>
 </svg>
 
 <!-- ヘッダー -->
@@ -335,6 +341,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <button id="newProjectBtn" class="btn btn--yellow btn--sm hidden" type="button"><svg class="icon"><use href="#i-plus"/></svg>NEW PROJECT</button>
       <button id="exportBtn" class="btn btn--sm hidden" type="button" style="background:#2B2B2B;color:#FFF;border:1.5px solid #555"><svg class="icon"><use href="#i-download"/></svg>EXPORT</button>
       <button id="importBtn" class="btn btn--sm hidden" type="button" style="background:#2B2B2B;color:#FFF;border:1.5px solid #555"><svg class="icon"><use href="#i-upload"/></svg>IMPORT</button>
+      <button id="recoverBtn" class="btn btn--sm hidden" type="button" style="background:#2B2B2B;color:#FFF;border:1.5px solid #555" title="接続の復旧と最新データの再読み込み"><svg class="icon"><use href="#i-refresh"/></svg><span>復旧・更新</span></button>
       <button id="publishBtn" class="btn btn--yellow btn--sm hidden" type="button"><svg class="icon"><use href="#i-upload"/></svg>公開データを更新</button>
       <button id="searchBtn" class="icon-btn" type="button" aria-label="検索へ移動"><svg class="icon"><use href="#i-search"/></svg></button>
       <button id="editBtn" class="btn btn--ghost btn--sm" type="button"><svg class="icon"><use href="#i-edit"/></svg><span id="editBtnLabel">EDIT</span></button>
@@ -551,6 +558,9 @@ const STATE = {
    APP_CONFIG.remote が未設定なら enabled=false となり、
    従来どおり data.js / 内蔵サンプルで動作します。
    ========================================================== */
+/* 共有DBの接続先が設定されているか（ライブラリの読み込みに失敗していても true） */
+const REMOTE_CONFIGURED = !!(APP_CONFIG.remote?.url && APP_CONFIG.remote?.anonKey);
+
 const REMOTE_STORE = {
   client: null,
   enabled: false,
@@ -619,6 +629,8 @@ const AUTH_SERVICE = {
     return sessionStorage.getItem(APP_CONFIG.sessionKey) === '1';
   },
   async login(password, email) {
+    // ライブラリの読み込みに失敗していた場合は、ここで一度だけ読み込み直す
+    if (!REMOTE_STORE.enabled) await RECOVERY.ensureClient().catch(() => {});
     // 共有DBに接続できない場合はログインを受け付けない（誤って編集されるのを防ぐ）
     if (!REMOTE_STORE.enabled) return false;
     return REMOTE_STORE.signIn(email, password);
@@ -639,9 +651,11 @@ const AUTH_SERVICE = {
    ========================================================== */
 const DATA_SERVICE = {
   dirty: false,          // 未公開の変更があるか
+  fallback: false,       // 編集モードで共有データを取得できず、予備データを表示しているか
 
   /* 起動時の読み込み（閲覧者・編集者共通） */
   async load(isEditor) {
+    this.fallback = false;
     if (REMOTE_STORE.enabled) {
       try {
         const rows = isEditor ? await REMOTE_STORE.fetchAll() : await REMOTE_STORE.fetchPublic();
@@ -653,7 +667,11 @@ const DATA_SERVICE = {
         console.info('共有データが空のため、data.js の内容を表示します');
       } catch (err) {
         console.warn('共有データの取得に失敗しました。予備データを表示します', err);
-        toast('共有データを取得できませんでした（予備データを表示中）');
+        // 編集中に予備データのまま公開すると本番データを上書きしてしまうため、公開を止める目印を付ける
+        if (isEditor) this.fallback = true;
+        toast(isEditor
+          ? '共有データを取得できませんでした。「復旧・更新」を押してください'
+          : '共有データを取得できませんでした（予備データを表示中）');
       }
     }
     if (Array.isArray(window.CREATE_HUB_DATA)) return window.CREATE_HUB_DATA.map(normalize);
@@ -756,6 +774,9 @@ const UI_RENDERER = {
     // 「公開データを更新」ボタン：編集モード かつ 共有DB有効時のみ表示
     const pub = $('#publishBtn');
     pub.classList.toggle('hidden', !(STATE.editMode && REMOTE_STORE.enabled));
+    const rec = $('#recoverBtn');
+    rec.classList.toggle('hidden', !STATE.editMode);
+    rec.classList.toggle('is-alert', DATA_SERVICE.fallback || !REMOTE_STORE.enabled);
     pub.textContent = DATA_SERVICE.dirty ? '● 公開データを更新（未反映あり）' : '公開データを更新';
   },
 
@@ -1274,7 +1295,7 @@ function openAuthModal() {
       </header>
       <div class="modal-body">
         <form id="authForm" novalidate>
-          ${REMOTE_STORE.enabled ? `
+          ${REMOTE_CONFIGURED ? `
           <div class="field">
             <label for="authEmail">MAIL ADDRESS</label>
             <input id="authEmail" type="email" autocomplete="username" required aria-describedby="authError">
@@ -1294,13 +1315,15 @@ function openAuthModal() {
   $('#authForm').addEventListener('submit', async e => {
     e.preventDefault();
     const input = $('#authPassword');
-    const email = REMOTE_STORE.enabled ? $('#authEmail').value.trim() : '';
+    const email = REMOTE_CONFIGURED ? $('#authEmail').value.trim() : '';
     const ok = await AUTH_SERVICE.login(input.value, email);
     if (ok) {
       MODAL_CONTROLLER.close();
       await enterEditMode();
     } else {
-      $('#authError').textContent = REMOTE_STORE.enabled
+      $('#authError').textContent = (REMOTE_CONFIGURED && !REMOTE_STORE.enabled)
+        ? 'データベースに接続できません。ネット接続を確認して、もう一度お試しください。'
+        : REMOTE_CONFIGURED
         ? 'メールアドレスまたはパスワードが正しくありません。'
         : 'パスワードが正しくありません。';
       input.select();
@@ -1342,12 +1365,176 @@ async function exitEditMode() {
 }
 
 /* ==========================================================
+   RECOVERY ─「復旧・更新」ボタン（編集モードのみ）
+   ----------------------------------------------------------
+   押すと、ブラウザ側でできる範囲の復旧を順番に自動で行います。
+     1. ネット接続の確認
+     2. Supabase ライブラリの再読み込み（CDNの読み込み失敗時）
+     3. 接続（クライアント）の作り直し
+     4. ログイン状態の確認・自動更新（auth.getUser / auth.refreshSession）
+     5. 最新データの再取得（失敗時は間隔をあけて最大3回）
+   ・データベースへの書き込みは一切行いません（読み取りのみ）。
+   ・未反映の変更（下書き）がある場合は上書きせず、そのまま残します。
+   ・一時停止したプロジェクトの再開には管理者用の鍵が必要なため、
+     公開コードからは行いません。その場合だけ手順を表示します。
+   ========================================================== */
+const RECOVERY = {
+  libUrl: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+  dashboardUrl: 'https://supabase.com/dashboard/projects',
+  running: false,
+
+  /* 一定時間で打ち切る（応答が無いまま固まるのを防ぐ） */
+  timeout(promise, ms = 12000) {
+    return Promise.race([promise, new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error('timeout'), { kind: 'timeout' })), ms))]);
+  },
+  wait: ms => new Promise(r => setTimeout(r, ms)),
+
+  loadLibrary() {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = this.libUrl;
+      s.onload = () => resolve();
+      s.onerror = () => { s.remove(); reject(Object.assign(new Error('library'), { kind: 'library' })); };
+      document.head.appendChild(s);
+    });
+  },
+
+  /* ライブラリと接続を用意する（すでに有効なら何もしない） */
+  async ensureClient() {
+    if (!window.supabase) {
+      for (let i = 0; i < 2 && !window.supabase; i++) {
+        try { await this.timeout(this.loadLibrary(), 10000); } catch { await this.wait(800); }
+      }
+    }
+    if (!window.supabase) throw Object.assign(new Error('library'), { kind: 'library' });
+    if (!REMOTE_STORE.enabled || !REMOTE_STORE.client) REMOTE_STORE.init();
+    if (!REMOTE_STORE.enabled) throw Object.assign(new Error('init'), { kind: 'library' });
+  },
+
+  /* エラーの種類を判定する */
+  classify(err) {
+    if (err?.kind) return err.kind;
+    const status = Number(err?.status || err?.code) || 0;
+    const m = `${err?.name || ''} ${err?.message || ''} ${err?.code || ''}`;
+    if (!navigator.onLine) return 'offline';
+    if (/jwt|token|session|PGRST30[0-9]|AuthSessionMissing|Invalid Refresh/i.test(m) || status === 401) return 'auth';
+    if (/row-level security|permission denied|42501/i.test(m) || status === 403) return 'permission';
+    return 'server';   // 通信失敗・5xx・一時停止など
+  },
+
+  /* ログイン状態をサーバーに確認し、期限切れなら更新を試す */
+  async checkSession() {
+    const auth = REMOTE_STORE.client.auth;
+    const { data, error } = await this.timeout(auth.getUser());
+    if (data?.user) return data.user;
+    if (error && !/session|jwt|token|missing/i.test(error.message || '') && error.status !== 401) throw error;
+    const r = await this.timeout(auth.refreshSession());
+    if (r.data?.user) return r.data.user;
+    throw Object.assign(new Error('auth'), { kind: 'auth' });
+  },
+
+  async fetchWithRetry() {
+    let last;
+    for (let i = 0; i < 3; i++) {
+      try { return await this.timeout(REMOTE_STORE.fetchAll()); }
+      catch (err) {
+        last = err;
+        const kind = this.classify(err);
+        if (kind === 'auth' || kind === 'permission') throw err;
+        if (i < 2) await this.wait(1000 * (i + 1));
+      }
+    }
+    throw last;
+  },
+
+  async run() {
+    if (this.running) return;
+    this.running = true;
+    const btn = $('#recoverBtn');
+    const label = btn.querySelector('span');
+    btn.disabled = true;
+    btn.classList.add('is-busy');
+    label.textContent = '復旧中…';
+    try {
+      if (!navigator.onLine) throw Object.assign(new Error('offline'), { kind: 'offline' });
+      await this.ensureClient();
+      await this.checkSession();
+      const rows = await this.fetchWithRetry();
+      const wasFallback = DATA_SERVICE.fallback;
+      DATA_SERVICE.fallback = false;
+      if (wasFallback) {
+        // 予備データの上で行った変更は本番データと食い違うため使わない（本番の上書きを防ぐ）
+        STATE.projects = rows.length ? rows.map(normalize) : STATE.projects;
+        DATA_SERVICE.clearDraft();
+        toast(`復旧しました。最新データを読み込みました（${rows.length} 件）`);
+      } else if (DATA_SERVICE.dirty) {
+        // 未反映の変更は消さない
+        toast('接続を確認しました。未反映の変更はそのまま残っています');
+      } else if (rows.length) {
+        STATE.projects = rows.map(normalize);
+        toast(`復旧しました。最新データを読み込みました（${rows.length} 件）`);
+      } else {
+        toast('接続を確認しました（共有データはまだ空です）');
+      }
+      UI_RENDERER.renderAll();
+    } catch (err) {
+      console.warn('復旧できませんでした', err);
+      this.showHelp(this.classify(err));
+    } finally {
+      this.running = false;
+      btn.disabled = false;
+      btn.classList.remove('is-busy');
+      label.textContent = '復旧・更新';
+      UI_RENDERER.renderHeader();
+    }
+  },
+
+  /* 復旧できなかったときだけ、必要な対応を簡潔に表示する */
+  showHelp(kind) {
+    if (kind === 'auth') {
+      toast('ログインの有効期限が切れました。もう一度ログインしてください');
+      openAuthModal();
+      return;
+    }
+    const HELP = {
+      offline: ['インターネットに接続されていません', ['Wi-Fi やネット接続を確認してください', 'つながったら、もう一度「復旧・更新」を押してください']],
+      library: ['接続用の部品を読み込めませんでした', ['ページを再読み込み（F5）してください', '会社などのネットワークで発生する場合は、別の回線でお試しください']],
+      permission: ['このアカウントには編集権限がありません', ['編集者として登録されたメールアドレスでログインし直してください']],
+      timeout: ['データベースから応答がありません', ['Supabase が一時停止している可能性があります', '下のボタンから Supabase を開き、プロジェクトの「Resume project（再開）」を押してください', '数分待ってから、もう一度「復旧・更新」を押してください']],
+      server: ['データベースに接続できませんでした', ['Supabase が一時停止している可能性があります（無料プランは7日間アクセスが無いと停止します）', '下のボタンから Supabase を開き、プロジェクトの「Resume project（再開）」を押してください', '数分待ってから、もう一度「復旧・更新」を押してください']]
+    };
+    const [title, steps] = HELP[kind] || HELP.server;
+    const showDash = kind === 'server' || kind === 'timeout';
+    MODAL_CONTROLLER.open(`
+      <section class="modal modal--sm">
+        <header class="modal-head">
+          <div><h2>復旧できませんでした</h2><p class="modal-sub">${esc(title)}</p></div>
+          <button type="button" class="close-btn" aria-label="閉じる"><svg class="icon"><use href="#i-x"/></svg></button>
+        </header>
+        <div class="modal-body">
+          <ol class="recover-steps">${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+          <p class="hint" style="font-size:12px;color:#666;margin:0 0 16px">編集中の内容は消えていません。${DATA_SERVICE.fallback ? '復旧するまで「公開データを更新」は止めています。' : ''}</p>
+          <div class="form-actions">
+            ${showDash ? `<a class="btn btn--ghost" style="color:var(--black);border-color:rgba(17,17,17,.25);text-decoration:none" href="${this.dashboardUrl}" target="_blank" rel="noopener">Supabase を開く</a>` : ''}
+            <button type="button" class="btn btn--yellow" id="recoverRetry">もう一度試す</button>
+          </div>
+        </div>
+      </section>`, '復旧できませんでした');
+    $('#recoverRetry').addEventListener('click', () => { MODAL_CONTROLLER.close(); this.run(); });
+  }
+};
+
+/* ==========================================================
    公開データを更新 ─ 共有データベースへ反映
    ここを押して初めて、他の利用者の画面に反映されます
    ========================================================== */
 async function publishData() {
   if (!REMOTE_STORE.enabled) {
-    toast('共有データベースが未設定です');
+    toast('共有データベースに接続できていません。「復旧・更新」を押してください');
+    return;
+  }
+  if (DATA_SERVICE.fallback) {
+    toast('共有データを取得できていないため更新できません。先に「復旧・更新」を押してください');
     return;
   }
   const total = STATE.projects.length;
@@ -1465,6 +1652,7 @@ const EVENT_CONTROLLER = {
     $('#exportBtn').addEventListener('click', exportDataJSON);
     $('#importBtn').addEventListener('click', importDataJSON);
     $('#publishBtn').addEventListener('click', publishData);
+    $('#recoverBtn').addEventListener('click', () => RECOVERY.run());
 
     // 未公開の変更があるまま離脱しようとしたら警告
     window.addEventListener('beforeunload', e => {
