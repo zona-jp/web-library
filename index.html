@@ -64,12 +64,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .logo{width:38px;height:38px;flex-shrink:0}
 .brand-text strong{display:block;font-size:19px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
 .brand-text span{display:block;font-size:9px;font-weight:700;letter-spacing:.3em;color:var(--caption)}
-.header-nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
-.header-nav::-webkit-scrollbar{display:none}
-.nav-chip{white-space:nowrap;border:0;border-radius:999px;padding:7px 14px;background:transparent;color:var(--caption);font-size:12px;font-weight:800;letter-spacing:.08em;transition:background var(--speed),color var(--speed)}
-.nav-chip:hover{color:var(--white);background:var(--dark)}
-.nav-chip.active{background:var(--white);color:var(--black)}
-.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
 .edit-badge{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--black);font-size:11px;font-weight:900;letter-spacing:.12em;padding:7px 14px;border-radius:999px}
 .edit-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--black)}
 
@@ -95,13 +90,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .module--featured h2{margin:auto 0 0;font-size:clamp(24px,2.4vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.05;text-transform:uppercase;word-break:break-word}
 .module--featured p{margin:0;font-size:13px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .module--featured .f-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;font-weight:800;letter-spacing:.1em}
-.module--stat{grid-column:span 3;background:var(--white);color:var(--black);display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:130px}
+.module--stat{grid-column:span 4;background:var(--white);color:var(--black);display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:130px}
 .module--stat .s-label{font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--black)}
 .module--stat .s-value{font-size:clamp(30px,3vw,44px);font-weight:900;letter-spacing:-.03em;line-height:1}
 .module--stat .s-sub{font-size:11px;font-weight:700;color:#555}
 .module--stat.ac-yellow{background:var(--yellow)}
 .module--stat.ac-cyan{background:var(--cyan)}
-.module--latest{grid-column:span 3;background:var(--dark);color:var(--white);display:flex;flex-direction:column;justify-content:space-between;gap:10px;cursor:pointer;transition:transform var(--speed),background var(--speed);min-height:130px}
+.module--latest{grid-column:span 4;background:var(--dark);color:var(--white);display:flex;flex-direction:column;justify-content:space-between;gap:10px;cursor:pointer;transition:transform var(--speed),background var(--speed);min-height:130px}
 .module--latest:hover{transform:translateY(-4px)}
 .module--latest .s-label{font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--caption)}
 .module--latest h3{margin:0;font-size:16px;font-weight:900;letter-spacing:-.01em;line-height:1.3;text-transform:uppercase}
@@ -120,14 +115,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .search-box input:hover{border-color:var(--gray)}
 .sort-box select{min-height:50px;border:1.5px solid var(--dark);border-radius:999px;background:var(--black);color:var(--white);padding:12px 40px 12px 20px;font-weight:700;font-size:13px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CFCFCF' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:14px;transition:border-color var(--speed)}
 .sort-box select:hover{border-color:var(--gray)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{white-space:nowrap;border:1.5px solid var(--dark);border-radius:999px;padding:8px 18px;background:var(--black);color:var(--gray);font-size:12px;font-weight:800;letter-spacing:.08em;transition:background var(--speed),color var(--speed),border-color var(--speed),transform var(--speed)}
-.chip:hover{border-color:var(--white);color:var(--white)}
-.chip:active{transform:scale(.95)}
-.chip.active{background:var(--white);border-color:var(--white);color:var(--black)}
-.chips--tags .chip{padding:6px 13px;font-size:11px;border-color:#3a3a3a;color:var(--caption)}
-.chips--tags .chip.active{background:var(--purple);border-color:var(--purple);color:var(--black)}
 
 /* ---------- カード ---------- */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:14px}
@@ -139,15 +126,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .card-thumb img{width:100%;height:100%;object-fit:cover;transition:transform var(--speed)}
 .card:hover .card-thumb img{transform:scale(1.04)}
 .thumb-ph{width:100%;height:100%;display:flex;align-items:flex-end;padding:16px;background:var(--ac,var(--dark))}
-.thumb-ph span{font-size:clamp(28px,3vw,44px);font-weight:900;letter-spacing:-.03em;line-height:.95;color:var(--black);text-transform:uppercase;word-break:break-word}
+.thumb-ph svg{width:56px;height:56px;opacity:.9}
 .card--accent .thumb-ph{background:rgba(17,17,17,.08)}
 .type-tag{position:absolute;top:12px;left:12px;background:var(--black);color:var(--white);font-size:10px;font-weight:900;letter-spacing:.14em;padding:5px 10px;border-radius:6px}
 .status-badge{position:absolute;top:12px;right:12px;font-size:10px;font-weight:900;letter-spacing:.14em;padding:5px 10px;border-radius:6px}
 .status-badge--draft{background:var(--orange);color:var(--black)}
 .status-badge--pub{background:var(--green);color:var(--black)}
 .card-body{display:flex;flex-direction:column;flex:1;padding:18px;gap:9px}
-.card-meta-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.cat-pill{font-size:10px;font-weight:900;letter-spacing:.16em;background:var(--black);color:var(--ac,var(--white));padding:5px 11px;border-radius:999px}
+.card-meta-top{display:flex;align-items:center;gap:10px}
 .card-date{font-size:11px;font-weight:700;color:#555}
 .card--accent .card-date{color:rgba(17,17,17,.65)}
 .card-title{margin:0;font-size:19px;font-weight:900;letter-spacing:-.02em;line-height:1.25;text-transform:uppercase;word-break:break-word}
@@ -205,6 +191,28 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .form-actions{display:flex;justify-content:flex-end;gap:10px;padding-top:8px;border-top:1.5px solid rgba(17,17,17,.1)}
 .form-error{min-height:18px;margin:0 0 10px;color:#C24400;font-size:12px;font-weight:800}
 .accent-picker{display:flex;gap:10px;flex-wrap:wrap}
+/* サムネイル：ドラッグ＆ドロップ */
+.dropzone{position:relative;display:grid;place-items:center;aspect-ratio:16/9;width:100%;max-width:480px;border:2px dashed rgba(17,17,17,.25);border-radius:var(--radius-sm);background:rgba(17,17,17,.035);overflow:hidden;cursor:pointer;text-align:center;transition:border-color var(--speed),background var(--speed)}
+.dropzone:hover,.dropzone.is-over{border-color:var(--black);background:rgba(22,215,102,.12)}
+.dropzone.is-over{border-style:solid}
+.dropzone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dropzone .dz-msg{display:grid;gap:4px;justify-items:center;padding:16px;font-size:13px;font-weight:800;color:#333}
+.dropzone .dz-msg .icon{width:28px;height:28px}
+.dropzone .dz-msg small{font-size:11px;font-weight:600;color:#666}
+.dropzone.is-busy::after{content:"最適化中…";position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.8);font-weight:900;font-size:13px}
+.dz-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.dz-bar .hint{margin-right:auto}
+.btn-plain{border:1.5px solid rgba(17,17,17,.2);border-radius:999px;background:var(--white);color:var(--black);font-size:12px;font-weight:800;padding:6px 14px;transition:border-color var(--speed),background var(--speed)}
+.btn-plain:hover{border-color:var(--black)}
+.btn-plain--danger:hover{background:var(--orange);border-color:var(--orange)}
+.more{margin:4px 0 14px;border:1.5px solid rgba(17,17,17,.12);border-radius:var(--radius-sm);padding:0 16px}
+.more>summary{cursor:pointer;list-style:none;padding:13px 0;font-size:12px;font-weight:900;letter-spacing:.1em;display:flex;align-items:center;gap:8px}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::before{content:"+";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--black);color:var(--white);font-size:13px;line-height:1}
+.more[open]>summary::before{content:"−"}
+.more>summary small{font-weight:600;letter-spacing:0;color:#666}
+.more[open]{padding-bottom:4px}
+.field .hint code{font-size:11px;background:rgba(17,17,17,.06);padding:1px 5px;border-radius:4px}
 .accent-dot{width:38px;height:38px;border-radius:999px;border:3px solid transparent;cursor:pointer;transition:transform var(--speed)}
 .accent-dot:hover{transform:scale(1.1)}
 .accent-dot.selected{border-color:var(--black)}
@@ -240,9 +248,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .intro .module--featured{animation:intro-rise .5s cubic-bezier(.22,.61,.36,1) .24s both}
 .intro .module--stat{animation:intro-rise .45s cubic-bezier(.22,.61,.36,1) .32s both}
 .intro .module--stat+.module--stat{animation-delay:.37s}
-.intro .module--stat+.module--stat+.module--stat{animation-delay:.42s}
 .intro .module--latest{animation:intro-rise .45s cubic-bezier(.22,.61,.36,1) .47s both}
-.intro .section-head,.intro .toolbar,.intro .chips{animation:intro-rise .45s cubic-bezier(.22,.61,.36,1) .4s both}
+.intro .section-head,.intro .toolbar{animation:intro-rise .45s cubic-bezier(.22,.61,.36,1) .4s both}
 /* カードは --i（描画順）でごく短い時差をつける。12枚目以降は同時 */
 .intro #cards .card{animation:intro-rise .42s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(.34s + var(--i,0) * .035s)}
 
@@ -250,25 +257,26 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(prefers-reduced-motion:reduce){
   .intro #introVeil{display:none}
   .intro .site-header,.intro .module--title,.intro .module--featured,.intro .module--stat,
-  .intro .module--latest,.intro .section-head,.intro .toolbar,.intro .chips,.intro #cards .card{animation:none}
+  .intro .module--latest,.intro .section-head,.intro .toolbar,.intro #cards .card{animation:none}
 }
 
 /* ---------- レスポンシブ ---------- */
 @media(max-width:1100px){
   .module--title{grid-column:span 12;grid-row:span 1}
   .module--featured{grid-column:span 6;grid-row:span 1}
-  .module--stat{grid-column:span 3}
-  .module--latest{grid-column:span 3}
-  .header-nav{display:none}
+  .module--stat{grid-column:span 4}
+  .module--latest{grid-column:span 4}
 }
 @media(max-width:760px){
-  .header-inner{padding:0 16px;height:64px;gap:12px}
+  .header-inner{padding:10px 16px;height:auto;min-height:64px;gap:10px 12px;flex-wrap:wrap}
   .brand-text strong{font-size:16px}
+  .brand-text span{display:none}
+  .header-actions{gap:8px;flex-shrink:1;min-width:0}
   .hero{padding:24px 16px 4px}
   .module--title{padding:26px 20px}
   .module--featured{grid-column:span 12}
   .module--stat{grid-column:span 6}
-  .module--latest{grid-column:span 6}
+  .module--latest{grid-column:span 12}
   .library{padding:32px 16px 48px}
   .card--wide{grid-column:auto}
   .cards{grid-template-columns:1fr}
@@ -322,7 +330,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <span>CREATIVE WORKS PORTAL</span>
       </span>
     </a>
-    <nav id="headerNav" class="header-nav" aria-label="カテゴリナビゲーション"></nav>
     <div class="header-actions">
       <span id="editBadge" class="edit-badge hidden"><span>EDIT MODE ACTIVE</span></span>
       <button id="newProjectBtn" class="btn btn--yellow btn--sm hidden" type="button"><svg class="icon"><use href="#i-plus"/></svg>NEW PROJECT</button>
@@ -351,10 +358,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <div><span id="statProjects" class="s-value">0</span><div class="s-sub">登録成果物数</div></div>
       </div>
       <div class="module module--stat ac-cyan">
-        <span class="s-label">CATEGORIES</span>
-        <div><span id="statCategories" class="s-value">0</span><div class="s-sub">カテゴリ数</div></div>
-      </div>
-      <div class="module module--stat">
         <span class="s-label">LAST UPDATE</span>
         <div><span id="statUpdated" class="s-value" style="font-size:clamp(20px,2vw,28px)">—</span><div class="s-sub">最終更新日</div></div>
       </div>
@@ -372,7 +375,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <div class="toolbar">
       <div class="search-box">
         <svg class="icon"><use href="#i-search"/></svg>
-        <input id="searchInput" type="search" placeholder="タイトル・説明・タグを検索" aria-label="成果物を検索">
+        <input id="searchInput" type="search" placeholder="キーワードで検索（タイトル・説明・タグ）" aria-label="成果物を検索">
       </div>
       <div class="sort-box">
         <select id="sortSelect" aria-label="並び順">
@@ -383,8 +386,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         </select>
       </div>
     </div>
-    <div id="categoryChips" class="chips" role="group" aria-label="カテゴリで絞り込み"></div>
-    <div id="tagChips" class="chips chips--tags" role="group" aria-label="タグで絞り込み"></div>
     <div id="cards" class="cards"></div>
     <div id="emptyState" class="empty hidden"></div>
   </section>
@@ -437,6 +438,8 @@ const APP_CONFIG = {
   // ※ 旧・共通パスワード方式は廃止しました。
   //    ログインは Supabase の「メールアドレス＋パスワード」（個人ごと）です。
   //    編集者の追加は Supabase → Authentication → Users → Add user から行います。
+  /* ※ カテゴリー・種類（type）は画面上では使いません（ALL WORKS に一本化）。
+        既存データとの互換性のため、値は内部データとしてそのまま保持します。 */
   categories: ['ALL', 'SLIDES', 'WEB', 'TOOLS', 'OTHER'],
   types: ['PDF', 'SLIDES', 'IMAGE', 'WEB SITE', 'WEB APP', 'HTML TOOL', 'VIDEO', 'AI PROJECT', 'OTHER'],
   accents: { green: '#16D766', yellow: '#FFE928', cyan: '#27C7F5', purple: '#C991FF', orange: '#FFB020' },
@@ -445,6 +448,16 @@ const APP_CONFIG = {
     'PDF': 'VIEW PDF', 'SLIDES': 'VIEW SLIDES', 'IMAGE': 'VIEW IMAGE',
     'WEB SITE': 'OPEN SITE', 'WEB APP': 'OPEN APP', 'HTML TOOL': 'EXPLORE TOOL',
     'VIDEO': 'WATCH VIDEO', 'AI PROJECT': 'VIEW PROJECT', 'OTHER': 'VIEW PROJECT'
+  },
+  ctaLabel: 'OPEN',                     // カード・詳細の共通ボタン表記（ジャンルに依存しない）
+
+  /* サムネイル画像の取り込み設定（ドラッグ＆ドロップ／ファイル選択） */
+  thumb: {
+    accept: ['image/png', 'image/jpeg', 'image/webp'],
+    maxInputMB: 20,                     // 取り込み前の元画像の上限
+    maxSide: 960,                       // 長辺をこのサイズまで縮小
+    targetKB: 80,                       // 最適化後の目安サイズ（これを超えると画質・解像度を段階的に下げる）
+    minSide: 480
   }
 };
 
@@ -464,6 +477,8 @@ const SAMPLE_PROJECTS = [
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const today = () => new Date().toISOString().slice(0, 10);
+/* サムネイル未登録時に表示するブランドマーク */
+const LOGO_MARK = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="17" height="17" rx="3" fill="#111"/><circle cx="29.5" cy="10.5" r="8.5" fill="#111" opacity=".55"/><rect x="2" y="21" width="17" height="17" rx="8.5" fill="#111" opacity=".55"/><rect x="21" y="21" width="17" height="17" rx="3" fill="#111"/></svg>';
 const fmt = d => d ? String(d).replaceAll('-', '.') : '—';
 const createId = () => (globalThis.crypto && crypto.randomUUID) ? crypto.randomUUID() : `hub-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
@@ -485,6 +500,15 @@ function isSafeUrl(u) {
   return /^[^\s<>"'`]+$/.test(v);
 }
 
+/* サムネイル専用：埋め込み画像（PNG/JPEG/WebP の data URL）も許可する */
+function isSafeThumb(u) {
+  if (!u) return false;
+  const v = String(u).trim();
+  if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) return true;
+  return isSafeUrl(v);
+}
+const isEmbedded = u => /^data:image\//.test(String(u || ''));
+
 function defaultAccent(category) {
   return APP_CONFIG.categoryAccent[category] || 'green';
 }
@@ -499,7 +523,7 @@ function normalize(p) {
     category,
     type: APP_CONFIG.types.includes(p.type) ? p.type : 'OTHER',
     tags: Array.isArray(p.tags) ? p.tags.map(t => String(t).trim()).filter(Boolean) : [],
-    thumbnail: typeof p.thumbnail === 'string' && isSafeUrl(p.thumbnail) ? p.thumbnail.trim() : '',
+    thumbnail: typeof p.thumbnail === 'string' && isSafeThumb(p.thumbnail) ? p.thumbnail.trim() : '',
     url: typeof p.url === 'string' && isSafeUrl(p.url) ? p.url.trim() : '',
     created: p.created || today(),
     updated: p.updated || today(),
@@ -516,8 +540,6 @@ function normalize(p) {
 const STATE = {
   projects: [],
   query: '',
-  category: 'ALL',
-  tag: null,
   sort: 'new',
   editMode: false
 };
@@ -644,7 +666,9 @@ const DATA_SERVICE = {
     try {
       localStorage.setItem(APP_CONFIG.storageKey, JSON.stringify(STATE.projects));
     } catch (err) {
+      // 画像を多数埋め込むとブラウザの保存容量を超える場合がある（公開データの更新には影響しない）
       console.warn('下書きの保存に失敗しました', err);
+      toast('このブラウザへの下書き保存に失敗しました。早めに「公開データを更新」を押してください');
     }
     UI_RENDERER.renderHeader();
     return true;
@@ -694,16 +718,15 @@ const FILTER_CONTROLLER = {
     const pinned = this.heroFeatured();
     return pinned ? this.base().filter(p => p.id !== pinned.id) : this.base();
   },
+  /* ALL WORKS：カテゴリーで分けず、キーワード検索のみで絞り込む */
   visible() {
     let list = this.pool();
-    if (STATE.category !== 'ALL') list = list.filter(p => p.category === STATE.category);
-    if (STATE.tag) list = list.filter(p => p.tags.includes(STATE.tag));
     const q = STATE.query.trim().toLowerCase();
-    if (q) list = list.filter(p => [p.title, p.description, p.tags.join(' '), p.category, p.type].join(' ').toLowerCase().includes(q));
+    if (q) list = list.filter(p => [p.title, p.description, p.tags.join(' ')].join(' ').toLowerCase().includes(q));
     return this.sort(list);
   },
   sort(list) {
-    const byNew = (a, b) => b.updated.localeCompare(a.updated) || a.order - b.order;
+    const byNew = (a, b) => b.updated.localeCompare(a.updated) || b.order - a.order;   // 同じ日付なら後から登録したもの（ORDERが大きい）を先に
     switch (STATE.sort) {
       case 'old': return list.sort((a, b) => a.updated.localeCompare(b.updated) || a.order - b.order);
       case 'title': return list.sort((a, b) => a.title.localeCompare(b.title, 'ja'));
@@ -711,14 +734,6 @@ const FILTER_CONTROLLER = {
       default: return list.sort(byNew);
     }
   },
-  tagsFor() {
-    // 一覧と同じ集合から作る（注目エリアの1件だけが持つタグを出して0件になるのを防ぐ）
-    let list = this.pool();
-    if (STATE.category !== 'ALL') list = list.filter(p => p.category === STATE.category);
-    const set = new Set();
-    list.forEach(p => p.tags.forEach(t => set.add(t)));
-    return [...set].slice(0, 14);
-  }
 };
 
 /* ==========================================================
@@ -728,7 +743,6 @@ const UI_RENDERER = {
   renderAll() {
     this.renderHeader();
     this.renderHero();
-    this.renderChips();
     this.renderCards();
   },
 
@@ -748,7 +762,6 @@ const UI_RENDERER = {
   renderHero() {
     const list = FILTER_CONTROLLER.base();
     $('#statProjects').textContent = list.length;
-    $('#statCategories').textContent = new Set(list.map(p => p.category)).size;
     const newest = list.slice().sort((a, b) => b.updated.localeCompare(a.updated))[0];
     $('#statUpdated').textContent = newest ? fmt(newest.updated) : '—';
 
@@ -776,7 +789,7 @@ const UI_RENDERER = {
         ${fThumb}
         <h2>${esc(featured.title)}</h2>
         <p>${esc(featured.description)}</p>
-        <div class="f-meta"><span>${esc(featured.category)} / ${esc(featured.type)}</span><span>UPDATED ${esc(fmt(featured.updated))}</span></div>`;
+        <div class="f-meta"><span>UPDATED ${esc(fmt(featured.updated))}</span></div>`;
       // 画像パスが解決できない場合はサムネイル枠を隠し、アクセントカラーのみの表示に戻す
       const fImg = fm.querySelector('.f-thumb img');
       if (fImg) fImg.addEventListener('error', () => { const box = fImg.closest('.f-thumb'); if (box) box.remove(); });
@@ -792,33 +805,22 @@ const UI_RENDERER = {
       lm.innerHTML = `
         <span class="s-label">LATEST WORK</span>
         <h3>${esc(newest.title)}</h3>
-        <span class="s-sub">${esc(newest.category)} ・ ${esc(fmt(newest.updated))}</span>`;
+        <span class="s-sub">${esc(fmt(newest.updated))}</span>`;
     } else {
       lm.removeAttribute('data-id');
       lm.innerHTML = '<span class="s-label">LATEST WORK</span><h3 style="color:var(--caption)">—</h3>';
     }
   },
 
-  renderChips() {
-    const chips = APP_CONFIG.categories.map(c =>
-      `<button type="button" class="chip${c === STATE.category ? ' active' : ''}" data-category="${c}" aria-pressed="${c === STATE.category}">${c}</button>`).join('');
-    $('#categoryChips').innerHTML = chips;
-    $('#headerNav').innerHTML = APP_CONFIG.categories.map(c =>
-      `<button type="button" class="nav-chip${c === STATE.category ? ' active' : ''}" data-category="${c}">${c}</button>`).join('');
-
-    const tags = FILTER_CONTROLLER.tagsFor();
-    $('#tagChips').innerHTML = tags.map(t =>
-      `<button type="button" class="chip${t === STATE.tag ? ' active' : ''}" data-tag="${esc(t)}" aria-pressed="${t === STATE.tag}">#${esc(t)}</button>`).join('');
-  },
 
   cardHTML(p, index = 0) {
     const accent = APP_CONFIG.accents[p.accentColor];
-    const cta = APP_CONFIG.cta[p.type] || 'VIEW PROJECT';
+    const cta = APP_CONFIG.ctaLabel;
     const wide = p.featured ? ' card--wide' : '';
     const accentBg = p.featured ? ' card--accent' : '';
     const thumb = p.thumbnail
       ? `<img src="${esc(p.thumbnail)}" alt="${esc(p.title)}のサムネイル" loading="lazy">`
-      : `<div class="thumb-ph"><span>${esc(p.type)}</span></div>`;
+      : `<div class="thumb-ph">${LOGO_MARK}</div>`;
     const status = STATE.editMode
       ? `<span class="status-badge ${p.published ? 'status-badge--pub' : 'status-badge--draft'}">${p.published ? 'PUBLISHED' : 'DRAFT'}</span>`
       : '';
@@ -834,13 +836,11 @@ const UI_RENDERER = {
     return `
       <article class="card${wide}${accentBg}" style="--ac:${accent};--i:${Math.min(index, 11)}" data-id="${p.id}" tabindex="0" aria-label="${esc(p.title)}の詳細を開く">
         <div class="card-thumb">
-          <span class="type-tag">${esc(p.type)}</span>
           ${status}
           ${thumb}
         </div>
         <div class="card-body">
           <div class="card-meta-top">
-            <span class="cat-pill">${esc(p.category)}</span>
             <span class="card-date">UPDATED ${esc(fmt(p.updated))}</span>
           </div>
           <h3 class="card-title">${esc(p.title)}</h3>
@@ -860,22 +860,29 @@ const UI_RENDERER = {
     if (!list.length) {
       grid.innerHTML = '';
       empty.classList.remove('hidden');
-      const filtering = STATE.query || STATE.category !== 'ALL' || STATE.tag;
+      const filtering = !!STATE.query.trim();
       // 唯一の成果物が注目エリアへ振り分けられている場合、「未登録」と誤解させない
       const onlyPinned = !filtering && FILTER_CONTROLLER.base().length > 0;
       empty.innerHTML = filtering
-        ? `<div><h3>条件に一致する成果物がありません</h3><p>キーワードや絞り込みを変更してお試しください。</p><button type="button" id="resetFilters" class="btn">RESET FILTERS</button></div>`
+        ? `<div><h3>キーワードに一致する成果物がありません</h3><p>別のキーワードでお試しください。</p><button type="button" id="resetFilters" class="btn">CLEAR SEARCH</button></div>`
         : onlyPinned
           ? `<div><h3>すべて注目コンテンツに表示中です</h3><p>登録されている成果物は上部の FEATURED に表示されています。${STATE.editMode ? '注目指定を解除すると、この一覧に戻ります。' : ''}</p>${STATE.editMode ? '<button type="button" id="emptyNew" class="btn btn--yellow">NEW PROJECT</button>' : ''}</div>`
           : `<div><h3>まだ成果物が登録されていません</h3><p>${STATE.editMode ? '「NEW PROJECT」から最初の成果物を登録できます。' : '成果物が公開されるとここに表示されます。'}</p>${STATE.editMode ? '<button type="button" id="emptyNew" class="btn btn--yellow">NEW PROJECT</button>' : ''}</div>`;
       const rb = $('#resetFilters');
-      if (rb) rb.onclick = () => { STATE.query = ''; STATE.category = 'ALL'; STATE.tag = null; $('#searchInput').value = ''; UI_RENDERER.renderAll(); };
+      if (rb) rb.onclick = () => { STATE.query = ''; $('#searchInput').value = ''; UI_RENDERER.renderCards(); };
       const en = $('#emptyNew');
       if (en) en.onclick = () => PROJECT_EDITOR.open();
       return;
     }
     empty.classList.add('hidden');
     grid.innerHTML = list.map((p, i) => this.cardHTML(p, i)).join('');
+    // 画像が見つからない場合はプレースホルダーに切り替える
+    grid.querySelectorAll('.card-thumb img').forEach(img => img.addEventListener('error', () => {
+      const ph = document.createElement('div');
+      ph.className = 'thumb-ph';
+      ph.innerHTML = LOGO_MARK;
+      img.replaceWith(ph);
+    }, { once: true }));
   }
 };
 
@@ -928,7 +935,7 @@ function openDetail(id) {
   const p = STATE.projects.find(x => x.id === id);
   if (!p) return;
   const accent = APP_CONFIG.accents[p.accentColor];
-  const cta = APP_CONFIG.cta[p.type] || 'VIEW PROJECT';
+  const cta = APP_CONFIG.ctaLabel;
   MODAL_CONTROLLER.open(`
     <section class="modal">
       <header class="modal-head">
@@ -937,11 +944,7 @@ function openDetail(id) {
       </header>
       <div class="modal-body">
         <div class="detail-hero" style="--ac:${accent}">
-          <div class="type-row">
-            <span class="type-tag" style="position:static">${esc(p.type)}</span>
-            <span class="type-tag" style="position:static">${esc(p.category)}</span>
-            ${STATE.editMode ? `<span class="status-badge ${p.published ? 'status-badge--pub' : 'status-badge--draft'}" style="position:static">${p.published ? 'PUBLISHED' : 'DRAFT'}</span>` : ''}
-          </div>
+          ${STATE.editMode ? `<div class="type-row"><span class="status-badge ${p.published ? 'status-badge--pub' : 'status-badge--draft'}" style="position:static">${p.published ? 'PUBLISHED' : 'DRAFT'}</span></div>` : ''}
           <h3>${esc(p.title)}</h3>
         </div>
         <p class="detail-desc">${esc(p.description) || '説明は登録されていません。'}</p>
@@ -967,24 +970,91 @@ function openProject(id) {
 }
 
 /* ==========================================================
+   THUMB_PROCESSOR ─ サムネイル画像の取り込み・最適化
+   ----------------------------------------------------------
+   ・GitHub Pages は静的ホスティングのため、ブラウザからリポジトリの
+     images/ フォルダへ画像を書き込むことはできません。
+   ・そこで、選択した画像をブラウザ内で縮小・圧縮（WebP、非対応なら JPEG）し、
+     成果物データの thumbnail 欄に「埋め込み画像（data URL）」として保存します。
+     → 既存の共有データベース（site_data / site_public の payload）に
+       そのまま保存されるため、新しいサーバー・ストレージ・テーブルは不要です。
+   ・既存の相対パス（images/xxx.png）指定もそのまま使えます。
+   ・ファイル名はデータに使わないため、日本語名・特殊文字・重複の影響を受けません。
+   ========================================================== */
+const THUMB_PROCESSOR = {
+  async process(file) {
+    const cfg = APP_CONFIG.thumb;
+    if (!file) throw new Error('画像が選択されていません。');
+    if (!cfg.accept.includes(file.type)) throw new Error('PNG・JPEG・WebP 形式の画像を選択してください。');
+    if (file.size > cfg.maxInputMB * 1024 * 1024) throw new Error(`画像サイズが大きすぎます（${cfg.maxInputMB}MBまで）。`);
+    const img = await this.load(file);
+    let side = cfg.maxSide;
+    let result = null;
+    // 目安サイズに収まるまで、画質 → 解像度の順に段階的に下げる
+    while (side >= cfg.minSide) {
+      for (const q of [0.82, 0.72, 0.62]) {
+        result = this.encode(img, side, q);
+        if (result.bytes <= cfg.targetKB * 1024) return { ...result, originalBytes: file.size };
+      }
+      side = Math.round(side * 0.8);
+    }
+    return { ...result, originalBytes: file.size };
+  },
+  load(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('画像を読み込めませんでした。')); };
+      img.src = url;
+    });
+  },
+  encode(img, maxSide, quality) {
+    const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.max(1, Math.round(img.naturalWidth * scale));
+    const h = Math.max(1, Math.round(img.naturalHeight * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    // WebP 対応ブラウザは透過を保ったまま WebP、非対応（一部 Safari 等）は背景を塗って JPEG
+    ctx.drawImage(img, 0, 0, w, h);
+    let dataUrl = canvas.toDataURL('image/webp', quality);
+    let format = 'WebP';
+    if (!dataUrl.startsWith('data:image/webp')) {
+      ctx.globalCompositeOperation = 'destination-over';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+      dataUrl = canvas.toDataURL('image/jpeg', quality);
+      format = 'JPEG';
+    }
+    const bytes = Math.round((dataUrl.length - dataUrl.indexOf(',') - 1) * 3 / 4);
+    return { dataUrl, width: w, height: h, bytes, format };
+  }
+};
+const fmtKB = b => b >= 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)}MB` : `${Math.max(1, Math.round(b / 1024))}KB`;
+
+/* ==========================================================
    PROJECT_EDITOR ─ 新規追加・編集フォーム（管理者のみ）
+   ----------------------------------------------------------
+   入力は「タイトル・説明・サムネイル・リンク・日付・公開」の基本項目のみ。
+   注目表示・カラー・タグ・表示順は「詳細設定」に格納。
+   カテゴリー・種類は画面から外し、既存の値は内部データとして保持します。
    ========================================================== */
 const PROJECT_EDITOR = {
   open(editId) {
     if (!STATE.editMode) { toast('編集は管理者モードでのみ利用できます'); return; }
     const p = STATE.projects.find(x => x.id === editId) || null;
-    const catOptions = APP_CONFIG.categories.filter(c => c !== 'ALL')
-      .map(c => `<option value="${c}"${p && p.category === c ? ' selected' : ''}>${c}</option>`).join('');
-    const typeOptions = APP_CONFIG.types
-      .map(t => `<option value="${t}"${p && p.type === t ? ' selected' : ''}>${t}</option>`).join('');
-    const selectedAccent = p ? p.accentColor : 'green';
+    const selectedAccent = p ? p.accentColor : Object.keys(APP_CONFIG.accents)[STATE.projects.length % Object.keys(APP_CONFIG.accents).length];
     const accentDots = Object.entries(APP_CONFIG.accents).map(([name, hex]) =>
       `<button type="button" class="accent-dot${name === selectedAccent ? ' selected' : ''}" data-accent="${name}" style="background:${hex}" aria-label="アクセントカラー ${name}" aria-pressed="${name === selectedAccent}"></button>`).join('');
+    const nextOrder = STATE.projects.reduce((m, x) => Math.max(m, x.order), 0) + 1;
+    // サムネイルの現在値（相対パス・URL・埋め込み画像のいずれか）
+    let thumbValue = p?.thumbnail || '';
 
     MODAL_CONTROLLER.open(`
       <section class="modal">
         <header class="modal-head">
-          <div><h2>${p ? 'EDIT PROJECT' : 'NEW PROJECT'}</h2><p class="modal-sub">${p ? '成果物を編集します' : '新しい成果物を登録します'}</p></div>
+          <div><h2>${p ? 'EDIT PROJECT' : 'NEW PROJECT'}</h2><p class="modal-sub">${p ? '成果物を編集します' : 'ALL WORKS に成果物を追加します'}</p></div>
           <button type="button" class="close-btn" aria-label="閉じる"><svg class="icon"><use href="#i-x"/></svg></button>
         </header>
         <div class="modal-body">
@@ -994,67 +1064,141 @@ const PROJECT_EDITOR = {
               <input id="fTitle" required maxlength="80" value="${esc(p?.title || '')}">
             </div>
             <div class="field">
-              <label for="fDesc">DESCRIPTION / 説明文</label>
+              <label for="fDesc">DESCRIPTION / 概要・説明文</label>
               <textarea id="fDesc" maxlength="500">${esc(p?.description || '')}</textarea>
             </div>
-            <div class="field-grid">
-              <div class="field">
-                <label for="fCategory">CATEGORY</label>
-                <select id="fCategory">${catOptions}</select>
+            <div class="field">
+              <label id="thumbLabel">THUMBNAIL / サムネイル</label>
+              <div id="thumbDrop" class="dropzone" role="button" tabindex="0" aria-labelledby="thumbLabel" aria-describedby="thumbInfo"></div>
+              <input id="fThumbFile" type="file" accept="${APP_CONFIG.thumb.accept.join(',')}" hidden>
+              <div class="dz-bar">
+                <span id="thumbInfo" class="hint" aria-live="polite"></span>
+                <button type="button" id="thumbPick" class="btn-plain">画像を選択</button>
+                <button type="button" id="thumbClear" class="btn-plain btn-plain--danger">画像を外す</button>
               </div>
-              <div class="field">
-                <label for="fType">TYPE</label>
-                <select id="fType">${typeOptions}</select>
-              </div>
             </div>
             <div class="field">
-              <label for="fTags">TAGS（カンマ区切り）</label>
-              <input id="fTags" placeholder="AI, TOOL, DESIGN" value="${esc(p ? p.tags.join(', ') : '')}">
-            </div>
-            <div class="field">
-              <label for="fThumb">THUMBNAIL URL / 相対パス</label>
-              <input id="fThumb" placeholder="images/sample.png または https://…" value="${esc(p?.thumbnail || '')}">
-              <span class="hint">未入力の場合はタイポグラフィのプレースホルダーを表示します。</span>
-            </div>
-            <div class="field">
-              <label for="fUrl">PROJECT URL / 相対パス</label>
-              <input id="fUrl" placeholder="https://example.com または projects/sample/index.html" value="${esc(p?.url || '')}">
+              <label for="fUrl">LINK / 制作物へのリンク</label>
+              <input id="fUrl" inputmode="url" placeholder="https://example.com または projects/sample/index.html" value="${esc(p?.url || '')}">
               <span class="hint">https:// http:// または相対パスを入力できます。</span>
             </div>
             <div class="field-grid">
               <div class="field">
-                <label for="fCreated">CREATED / 作成日</label>
+                <label for="fCreated">公開日・登録日</label>
                 <input id="fCreated" type="date" required value="${p?.created || today()}">
               </div>
               <div class="field">
-                <label for="fUpdated">UPDATED / 更新日</label>
+                <label for="fUpdated">更新日（新着順の基準）</label>
                 <input id="fUpdated" type="date" required value="${p?.updated || today()}">
               </div>
             </div>
-            <div class="field-grid">
+            <div class="checks">
+              <label class="check"><input id="fPublished" type="checkbox" ${!p || p.published ? 'checked' : ''}>PUBLISHED / 公開する</label>
+            </div>
+
+            <details class="more">
+              <summary>詳細設定 <small>注目表示・カラー・タグ・画像パス（通常は変更不要）</small></summary>
+              <div class="checks">
+                <label class="check"><input id="fFeatured" type="checkbox" ${p?.featured ? 'checked' : ''}>FEATURED / 上部の注目枠に表示</label>
+              </div>
               <div class="field">
                 <label>ACCENT COLOR</label>
                 <div class="accent-picker" id="accentPicker">${accentDots}</div>
                 <input type="hidden" id="fAccent" value="${esc(selectedAccent)}">
               </div>
-              <div class="field">
-                <label for="fOrder">ORDER / 表示順</label>
-                <input id="fOrder" type="number" step="1" value="${p ? p.order : (STATE.projects.length + 1)}">
+              <div class="field-grid">
+                <div class="field">
+                  <label for="fTags">TAGS（カンマ区切り・検索用）</label>
+                  <input id="fTags" placeholder="AI, TOOL, DESIGN" value="${esc(p ? p.tags.join(', ') : '')}">
+                </div>
+                <div class="field">
+                  <label for="fOrder">ORDER（同じ日付内は大きいほど先頭）</label>
+                  <input id="fOrder" type="number" step="1" value="${p ? p.order : nextOrder}">
+                </div>
               </div>
-            </div>
-            <div class="checks">
-              <label class="check"><input id="fPublished" type="checkbox" ${!p || p.published ? 'checked' : ''}>PUBLISHED / 公開する</label>
-              <label class="check"><input id="fFeatured" type="checkbox" ${p?.featured ? 'checked' : ''}>FEATURED / 注目表示</label>
-            </div>
+              <div class="field">
+                <label for="fThumb">THUMBNAIL PATH / 画像の相対パス・URL</label>
+                <input id="fThumb" placeholder="images/sample.png または https://…" value="${esc(isEmbedded(thumbValue) ? '' : thumbValue)}">
+                <span class="hint">リポジトリの <code>images/</code> に置いた画像を使う場合に入力します。ドラッグ＆ドロップした画像を使う場合は空欄のままで構いません。</span>
+              </div>
+            </details>
+
             <p id="formError" class="form-error" role="alert"></p>
             <div class="form-actions">
-              ${p ? '<button type="button" id="deleteProject" class="btn btn--danger">DELETE</button>' : ''}
+              ${p ? '<button type="button" id="deleteProject" class="btn btn--danger" style="margin-right:auto">DELETE</button>' : ''}
+              <button type="button" id="cancelProject" class="btn btn--ghost" style="color:var(--black);border-color:rgba(17,17,17,.25)">CANCEL</button>
               <button type="submit" class="btn btn--yellow">${p ? 'SAVE CHANGES' : 'CREATE PROJECT'}</button>
             </div>
           </form>
         </div>
       </section>`, p ? '成果物を編集' : '成果物を新規追加');
 
+    /* ---------- サムネイル欄 ---------- */
+    const drop = $('#thumbDrop');
+    const fileInput = $('#fThumbFile');
+    const pathInput = $('#fThumb');
+    const info = $('#thumbInfo');
+    let busy = false;
+
+    const renderThumb = note => {
+      drop.innerHTML = thumbValue
+        ? `<img src="${esc(thumbValue)}" alt="サムネイルのプレビュー">`
+        : `<div class="dz-msg"><svg class="icon"><use href="#i-upload"/></svg>画像をドラッグ＆ドロップ<small>またはクリックして選択（PNG・JPEG・WebP）</small></div>`;
+      const im = drop.querySelector('img');
+      if (im) im.addEventListener('error', () => { info.textContent = '画像を表示できません。パスを確認してください。'; }, { once: true });
+      $('#thumbClear').disabled = !thumbValue;
+      $('#thumbClear').style.visibility = thumbValue ? '' : 'hidden';
+      $('#thumbPick').textContent = thumbValue ? '画像を差し替え' : '画像を選択';
+      info.textContent = note ?? (!thumbValue ? '未登録の場合はロゴマークを表示します。'
+        : isEmbedded(thumbValue) ? `登録済みの画像（${fmtKB(Math.round(thumbValue.length * 3 / 4))}）`
+        : `画像パス：${thumbValue}`);
+    };
+
+    const accept = async file => {
+      if (busy || !file) return;
+      busy = true;
+      drop.classList.add('is-busy');
+      try {
+        const r = await THUMB_PROCESSOR.process(file);
+        thumbValue = r.dataUrl;
+        pathInput.value = '';
+        renderThumb(`${r.width}×${r.height} ${r.format}・${fmtKB(r.bytes)}に最適化しました（元 ${fmtKB(r.originalBytes)}）`);
+      } catch (err) {
+        info.textContent = err.message || '画像を取り込めませんでした。';
+      } finally {
+        busy = false;
+        drop.classList.remove('is-busy');
+        fileInput.value = '';
+      }
+    };
+
+    drop.addEventListener('click', () => fileInput.click());
+    drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+    $('#thumbPick').addEventListener('click', () => fileInput.click());
+    $('#thumbClear').addEventListener('click', () => { thumbValue = ''; pathInput.value = ''; renderThumb(); });
+    fileInput.addEventListener('change', () => accept(fileInput.files[0]));
+    ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; drop.classList.add('is-over'); }));
+    ['dragleave', 'dragend'].forEach(t => drop.addEventListener(t, e => { if (!drop.contains(e.relatedTarget)) drop.classList.remove('is-over'); }));
+    drop.addEventListener('drop', e => {
+      e.preventDefault();
+      drop.classList.remove('is-over');
+      const file = [...(e.dataTransfer?.files || [])].find(f => f.type.startsWith('image/')) || e.dataTransfer?.files?.[0];
+      accept(file);
+    });
+    // フォーム内での画像の貼り付け（スクリーンショットのコピー等）にも対応
+    $('#projectForm').addEventListener('paste', e => {
+      const item = [...(e.clipboardData?.items || [])].find(i => i.kind === 'file' && i.type.startsWith('image/'));
+      if (item) { e.preventDefault(); accept(item.getAsFile()); }
+    });
+    // 相対パス・URLを手入力した場合はそちらを優先
+    pathInput.addEventListener('input', () => {
+      const v = pathInput.value.trim();
+      if (v) { thumbValue = v; renderThumb(); }
+      else if (!isEmbedded(thumbValue)) { thumbValue = ''; renderThumb(); }
+    });
+    renderThumb();
+
+    /* ---------- カラー ---------- */
     const picker = $('#accentPicker');
     picker.addEventListener('click', e => {
       const dot = e.target.closest('.accent-dot');
@@ -1065,22 +1209,28 @@ const PROJECT_EDITOR = {
       $('#fAccent').value = dot.dataset.accent;
     });
 
+    $('#cancelProject').addEventListener('click', () => MODAL_CONTROLLER.close());
+
+    /* ---------- 保存 ---------- */
     $('#projectForm').addEventListener('submit', e => {
       e.preventDefault();
       const errEl = $('#formError');
       errEl.textContent = '';
+      if (busy) { errEl.textContent = '画像を最適化しています。少し待ってから保存してください。'; return; }
       const title = $('#fTitle').value.trim();
       const url = $('#fUrl').value.trim();
-      const thumb = $('#fThumb').value.trim();
+      const thumb = thumbValue.trim();
       if (!title) { errEl.textContent = 'タイトルを入力してください。'; $('#fTitle').focus(); return; }
-      if (url && !isSafeUrl(url)) { errEl.textContent = 'URLの形式が正しくありません（javascript: などのスキームは使用できません）。'; $('#fUrl').focus(); return; }
-      if (thumb && !isSafeUrl(thumb)) { errEl.textContent = 'サムネイルURLの形式が正しくありません。'; $('#fThumb').focus(); return; }
+      if (url && !isSafeUrl(url)) { errEl.textContent = 'リンクの形式が正しくありません（javascript: などのスキームは使用できません）。'; $('#fUrl').focus(); return; }
+      if (thumb && !isSafeThumb(thumb)) { errEl.textContent = 'サムネイル画像のパス・URLの形式が正しくありません。'; pathInput.closest('details').open = true; pathInput.focus(); return; }
       const item = normalize({
+        // カテゴリー・種類は画面に出さず、既存値をそのまま引き継ぐ（新規は OTHER）
+        ...(p || {}),
         id: p ? p.id : createId(),
         title,
         description: $('#fDesc').value.trim(),
-        category: $('#fCategory').value,
-        type: $('#fType').value,
+        category: p ? p.category : 'OTHER',
+        type: p ? p.type : 'OTHER',
         tags: $('#fTags').value.split(',').map(t => t.trim()).filter(Boolean),
         thumbnail: thumb,
         url,
@@ -1094,7 +1244,7 @@ const PROJECT_EDITOR = {
       DATA_SERVICE.upsert(item);
       MODAL_CONTROLLER.close();
       UI_RENDERER.renderAll();
-      toast(p ? '変更を保存しました' : '成果物を登録しました');
+      toast(p ? '変更を保存しました（「公開データを更新」で反映）' : '成果物を登録しました（「公開データを更新」で反映）');
     });
 
     const del = $('#deleteProject');
@@ -1202,7 +1352,8 @@ async function publishData() {
   }
   const total = STATE.projects.length;
   const open = STATE.projects.filter(p => p.published).length;
-  const msg = `公開データを更新します。\n\n・登録件数：${total} 件\n・うち公開ON：${open} 件（サイトに表示されます）\n・非公開：${total - open} 件（表示されません）\n\nこの内容で、同じURLを見るすべての人に反映されます。よろしいですか？`;
+  const size = fmtKB(new Blob([JSON.stringify(STATE.projects)]).size);
+  const msg = `公開データを更新します。\n\n・登録件数：${total} 件（データ容量 ${size}）\n・うち公開ON：${open} 件（サイトに表示されます）\n・非公開：${total - open} 件（表示されません）\n\nこの内容で、同じURLを見るすべての人に反映されます。よろしいですか？`;
   if (!confirm(msg)) return;
 
   const btn = $('#publishBtn');
@@ -1320,31 +1471,6 @@ const EVENT_CONTROLLER = {
       if (DATA_SERVICE.dirty && REMOTE_STORE.enabled) { e.preventDefault(); e.returnValue = ''; }
     });
 
-    // カテゴリ・タグチップ（委譲）
-    const onChip = e => {
-      const cat = e.target.closest('[data-category]');
-      if (cat) {
-        STATE.category = cat.dataset.category;
-        STATE.tag = null;
-        UI_RENDERER.renderChips();
-        UI_RENDERER.renderCards();
-        return;
-      }
-      const tag = e.target.closest('[data-tag]');
-      if (tag) {
-        STATE.tag = STATE.tag === tag.dataset.tag ? null : tag.dataset.tag;
-        UI_RENDERER.renderChips();
-        UI_RENDERER.renderCards();
-      }
-    };
-    $('#categoryChips').addEventListener('click', onChip);
-    $('#tagChips').addEventListener('click', onChip);
-    $('#headerNav').addEventListener('click', e => {
-      const cat = e.target.closest('[data-category]');
-      if (!cat) return;
-      onChip(e);
-      $('#library').scrollIntoView({ behavior: 'smooth' });
-    });
 
     // カード操作（委譲）
     $('#cards').addEventListener('click', e => {
@@ -1393,6 +1519,11 @@ const EVENT_CONTROLLER = {
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && MODAL_CONTROLLER.isOpen()) MODAL_CONTROLLER.close();
     });
+
+    // 画像をサムネイル欄の外に落としたとき、ブラウザが画像ファイルを開いて編集内容が消えるのを防ぐ
+    ['dragover', 'drop'].forEach(t => window.addEventListener(t, e => {
+      if (MODAL_CONTROLLER.isOpen() && !e.target.closest?.('.dropzone') && e.dataTransfer?.types?.includes('Files')) e.preventDefault();
+    }));
   }
 };
 
