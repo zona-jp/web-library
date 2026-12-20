@@ -339,8 +339,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <div class="header-actions">
       <span id="editBadge" class="edit-badge hidden"><span>EDIT MODE ACTIVE</span></span>
       <button id="newProjectBtn" class="btn btn--yellow btn--sm hidden" type="button"><svg class="icon"><use href="#i-plus"/></svg>NEW PROJECT</button>
-      <button id="exportBtn" class="btn btn--sm hidden" type="button" style="background:#2B2B2B;color:#FFF;border:1.5px solid #555"><svg class="icon"><use href="#i-download"/></svg>EXPORT</button>
-      <button id="importBtn" class="btn btn--sm hidden" type="button" style="background:#2B2B2B;color:#FFF;border:1.5px solid #555"><svg class="icon"><use href="#i-upload"/></svg>IMPORT</button>
       <button id="recoverBtn" class="btn btn--sm hidden" type="button" style="background:#2B2B2B;color:#FFF;border:1.5px solid #555" title="接続の復旧と最新データの再読み込み"><svg class="icon"><use href="#i-refresh"/></svg><span>復旧・更新</span></button>
       <button id="publishBtn" class="btn btn--yellow btn--sm hidden" type="button"><svg class="icon"><use href="#i-upload"/></svg>公開データを更新</button>
       <button id="searchBtn" class="icon-btn" type="button" aria-label="検索へ移動"><svg class="icon"><use href="#i-search"/></svg></button>
@@ -767,8 +765,6 @@ const UI_RENDERER = {
   renderHeader() {
     $('#editBadge').classList.toggle('hidden', !STATE.editMode);
     $('#newProjectBtn').classList.toggle('hidden', !STATE.editMode);
-    $('#exportBtn').classList.toggle('hidden', !STATE.editMode);
-    $('#importBtn').classList.toggle('hidden', !STATE.editMode);
     $('#editBtnLabel').textContent = STATE.editMode ? 'EXIT EDIT MODE' : 'EDIT';
 
     // 「公開データを更新」ボタン：編集モード かつ 共有DB有効時のみ表示
@@ -1563,80 +1559,6 @@ async function publishData() {
 }
 
 /* ==========================================================
-   DATA EXPORT / IMPORT
-   ========================================================== */
-function exportDataJSON() {
-  const json = JSON.stringify(STATE.projects, null, 2);
-  MODAL_CONTROLLER.open(`
-    <section class="modal">
-      <header class="modal-head">
-        <div><h2>EXPORT DATA</h2><p class="modal-sub">JSONをコピーして data.js へ貼り付けできます</p></div>
-        <button type="button" class="close-btn" aria-label="閉じる"><svg class="icon"><use href="#i-x"/></svg></button>
-      </header>
-      <div class="modal-body">
-        <textarea id="exportText" style="width:100%;min-height:300px;font-family:Consolas,monospace;font-size:9pt;padding:10px;border:1.5px solid #CCC;border-radius:8px;white-space:pre" readonly>${esc(json)}</textarea>
-        <div class="form-actions" style="margin-top:14px">
-          <button type="button" class="btn btn--yellow" id="copyExportBtn">📋 COPY TO CLIPBOARD</button>
-        </div>
-        <p class="result-count" style="margin-top:14px;font-size:9pt;color:#666">
-          上のテキストをコピーして、<code>data.js</code> の <code>window.CREATE_HUB_DATA = [ ... ]</code> 内に貼り付けてください。
-        </p>
-      </div>
-    </section>`, 'データをエクスポート');
-
-  $('#copyExportBtn').addEventListener('click', () => {
-    navigator.clipboard.writeText(json).then(() => toast('JSONをコピーしました')).catch(() => toast('コピーできませんでした'));
-  });
-}
-
-function importDataJSON() {
-  MODAL_CONTROLLER.open(`
-    <section class="modal">
-      <header class="modal-head">
-        <div><h2>IMPORT DATA</h2><p class="modal-sub">JSONを貼り付けて一括置き換えできます</p></div>
-        <button type="button" class="close-btn" aria-label="閉じる"><svg class="icon"><use href="#i-x"/></svg></button>
-      </header>
-      <div class="modal-body">
-        <div class="field">
-          <label for="importText">JSON形式のデータを貼り付け</label>
-          <textarea id="importText" style="width:100%;min-height:300px;font-family:Consolas,monospace;font-size:9pt;padding:10px;border:1.5px solid #CCC;border-radius:8px;white-space:pre" placeholder="[ { id: ..., title: ..., ... } ]"></textarea>
-        </div>
-        <p id="importError" class="form-error" role="alert"></p>
-        <div class="form-actions">
-          <button type="button" class="btn btn--danger" id="importCancelBtn">キャンセル</button>
-          <button type="button" class="btn btn--yellow" id="importConfirmBtn">✓ 置き換える</button>
-        </div>
-        <p class="note" style="margin-top:14px;font-size:9pt">
-          <strong>警告：</strong>現在のデータが置き換わります。バックアップをお勧めします。<br>
-          この時点ではまだ<strong>あなたの画面だけ</strong>が変わります。内容を確認したあと、
-          ヘッダーの<strong>「公開データを更新」</strong>を押すと全員に反映されます。
-        </p>
-      </div>
-    </section>`, 'JSONをインポート');
-
-  $('#importCancelBtn').addEventListener('click', () => MODAL_CONTROLLER.close());
-  $('#importConfirmBtn').addEventListener('click', () => {
-    const errEl = $('#importError');
-    errEl.textContent = '';
-    const text = $('#importText').value.trim();
-    if (!text) { errEl.textContent = 'JSONを入力してください'; return; }
-    try {
-      const data = JSON.parse(text);
-      if (!Array.isArray(data)) throw new Error('配列である必要があります');
-      STATE.projects = data.map(normalize);
-      DATA_SERVICE.persist();
-      MODAL_CONTROLLER.close();
-      UI_RENDERER.renderAll();
-      toast(REMOTE_STORE.enabled
-        ? `${data.length}件を読み込みました。内容を確認して「公開データを更新」を押してください`
-        : 'データを置き換えました');
-    } catch (err) {
-      errEl.textContent = 'JSON解析エラー: ' + (err.message || '形式が正しくありません');
-    }
-  });
-}
-
-/* ==========================================================
    EVENT_CONTROLLER ─ イベント配線
    ========================================================== */
 const EVENT_CONTROLLER = {
@@ -1649,8 +1571,6 @@ const EVENT_CONTROLLER = {
     });
     $('#editBtn').addEventListener('click', () => STATE.editMode ? exitEditMode() : openAuthModal());
     $('#newProjectBtn').addEventListener('click', () => PROJECT_EDITOR.open());
-    $('#exportBtn').addEventListener('click', exportDataJSON);
-    $('#importBtn').addEventListener('click', importDataJSON);
     $('#publishBtn').addEventListener('click', publishData);
     $('#recoverBtn').addEventListener('click', () => RECOVERY.run());
 

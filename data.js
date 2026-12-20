@@ -6,10 +6,12 @@
      データベースに接続できないときの「予備データ」として働きます。
 
    ★ 手書きしないでください。
-     管理画面の EXPORT で出力した JSON を、下の
+     Supabase の SQL Editor で
+       select payload from site_data where id = 1;
+     を実行して得た JSON を、下の
      window.CREATE_HUB_DATA = [ の次の行から ]; の前までに
      「配列の中身だけ」貼り付けます。
-     （EXPORT結果の先頭の [ と末尾の ] は貼り付けない）
+     （JSON の先頭の [ と末尾の ] は貼り付けない）
 
    ★ 保存したら必ず構文チェックしてください：
         node --check data.js
